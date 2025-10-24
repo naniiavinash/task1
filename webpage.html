@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Responsive Landing Page | SkillCraft Technology</title>
+
+  <!-- Google Font -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&display=swap" rel="stylesheet">
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Poppins', sans-serif;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+      color: #fff;
+      overflow-x: hidden;
+    }
+
+    /* ===== NAVBAR ===== */
+    nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      background: transparent;
+      padding: 20px 80px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      z-index: 100;
+      transition: 0.3s ease;
+    }
+
+    nav.scrolled {
+      background: rgba(0, 0, 0, 0.8);
+      box-shadow: 0 2px 10px rgba(0,0,0,0.5);
+    }
+
+    .logo {
+      font-size: 1.6rem;
+      font-weight: 700;
+      color: #00c6ff;
+      letter-spacing: 1px;
+    }
+
+    .nav-links a {
+      margin: 0 15px;
+      text-decoration: none;
+      color: #fff;
+      font-weight: 500;
+      transition: 0.3s;
+      position: relative;
+    }
+
+    .nav-links a::after {
+      content: "";
+      width: 0%;
+      height: 2px;
+      background: #00c6ff;
+      position: absolute;
+      bottom: -4px;
+      left: 0;
+      transition: width 0.3s;
+    }
+
+    .nav-links a:hover::after {
+      width: 100%;
+    }
+
+    .nav-links a.active {
+      color: #00c6ff;
+    }
+
+    /* ===== HERO SECTION ===== */
+    .hero {
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      padding: 0 10%;
+      background: linear-gradient(to right, rgba(15,32,39,0.9), rgba(32,58,67,0.9)), url('https://images.unsplash.com/photo-1557683316-973673baf926?auto=format&fit=crop&w=1350&q=80') no-repeat center/cover;
+      animation: fadeIn 1.2s ease;
+    }
+
+    .hero h1 {
+      font-size: 3rem;
+      color: #00c6ff;
+      margin-bottom: 15px;
+    }
+
+    .hero p {
+      font-size: 1.2rem;
+      max-width: 700px;
+      line-height: 1.8;
+      color: #d9eaf7;
+      margin-bottom: 30px;
+    }
+
+    .hero button {
+      background: #00c6ff;
+      border: none;
+      padding: 12px 30px;
+      font-size: 1rem;
+      border-radius: 8px;
+      cursor: pointer;
+      color: #0f2027;
+      font-weight: 600;
+      transition: 0.3s;
+    }
+
+    .hero button:hover {
+      background: #fff;
+      color: #203a43;
+      transform: scale(1.05);
+    }
+
+    /* ===== ABOUT SECTION ===== */
+    section {
+      padding: 100px 10%;
+      text-align: center;
+    }
+
+    .about {
+      background: #101820;
+      animation: fadeInUp 1s ease;
+    }
+
+    .about h2 {
+      color: #00c6ff;
+      font-size: 2.2rem;
+      margin-bottom: 20px;
+    }
+
+    .about p {
+      color: #b8c6db;
+      font-size: 1.1rem;
+      max-width: 800px;
+      margin: 0 auto;
+      line-height: 1.8;
+    }
+
+    /* ===== FOOTER ===== */
+    footer {
+      background: #0b121a;
+      padding: 20px;
+      text-align: center;
+      color: #aaa;
+      font-size: 0.9rem;
+    }
+
+    /* ===== ANIMATIONS ===== */
+    @keyframes fadeIn {
+      from {opacity: 0; transform: translateY(20px);}
+      to {opacity: 1; transform: translateY(0);}
+    }
+
+    @keyframes fadeInUp {
+      from {opacity: 0; transform: translateY(50px);}
+      to {opacity: 1; transform: translateY(0);}
+    }
+
+    /* ===== RESPONSIVE ===== */
+    @media (max-width: 768px) {
+      nav {
+        padding: 15px 30px;
+      }
+
+      .hero h1 {
+        font-size: 2rem;
+      }
+
+      .about h2 {
+        font-size: 1.8rem;
+      }
+
+      .hero p {
+        font-size: 1rem;
+      }
+
+      .nav-links {
+        display: none;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <!-- ===== NAVBAR ===== -->
+  <nav id="navbar">
+    <div class="logo">SkillCraft Technology</div>
+    <div class="nav-links">
+      <a href="#home" class="active">Home</a>
+      <a href="#about">About</a>
+      <a href="#contact">Contact</a>
+    </div>
+  </nav>
+
+  <!-- ===== HERO SECTION ===== -->
+  <section class="hero" id="home">
+    <h1>Responsive Landing Page</h1>
+    <p>Create an interactive navigation menu that changes color or style when scrolled or hovered. 
+       The navigation menu should have a fixed position and be visible on all pages.</p>
+    <button onclick="document.getElementById('about').scrollIntoView({behavior:'smooth'})">
+      Learn More
+    </button>
+  </section>
+
+  <!-- ===== ABOUT SECTION ===== -->
+  <section class="about" id="about">
+    <h2>About This Task</h2>
+    <p>
+      This is <b>Task 01</b> from the SkillCraft Technology Internship Program.  
+      The goal is to create a fully responsive landing page with a stylish fixed navigation bar.  
+      The navbar changes its appearance when you scroll, enhancing user engagement.  
+      This project demonstrates your understanding of responsive design, smooth scrolling, and creative front-end UI development.
+    </p>
+  </section>
+
+  <!-- ===== CONTACT SECTION ===== -->
+  <section id="contact">
+    <h2 style="color:#00c6ff; margin-bottom:15px;">Contact</h2>
+    <p style="color:#b8c6db;">For internship queries or project collaboration, reach out at:</p>
+    <p style="margin-top:10px; color:#fff;">📧 info@skillcrafttech.com</p>
+  </section>
+
+  <!-- ===== FOOTER ===== -->
+  <footer>
+    © 2025 SkillCraft Technology | Internship Project by [Your Name]
+  </footer>
+
+  <script>
+    // Change navbar color on scroll
+    window.addEventListener("scroll", () => {
+      const nav = document.getElementById("navbar");
+      nav.classList.toggle("scrolled", window.scrollY > 50);
+    });
+
+    // Highlight active link
+    const sections = document.querySelectorAll("section");
+    const navLinks = document.querySelectorAll(".nav-links a");
+
+    window.addEventListener("scroll", () => {
+      let current = "";
+      sections.forEach(section => {
+        const sectionTop = section.offsetTop;
+        if (pageYOffset >= sectionTop - 100) {
+          current = section.getAttribute("id");
+        }
+      });
+
+      navLinks.forEach(a => {
+        a.classList.remove("active");
+        if (a.getAttribute("href").includes(current)) {
+          a.classList.add("active");
+        }
+      });
+    });
+  </script>
+</body>
+</html>
